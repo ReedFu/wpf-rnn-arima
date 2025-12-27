@@ -1,0 +1,67 @@
+########################################
+# OS / Editor
+########################################
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+.vscode/
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+########################################
+# Python / Environment
+########################################
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+.venv/
+venv/
+ENV/
+env/
+.conda/
+conda-meta/
+
+########################################
+# Data (DO NOT COMMIT)
+########################################
+data/raw/
+data/**/raw/
+
+# common data formats
+*.parquet
+*.csv
+*.tsv
+*.feather
+
+########################################
+# Outputs (keep report only)
+########################################
+outputs/*
+!outputs/report/
+!outputs/report/**
+
+# still ignore generated artifacts even if under outputs/report accidentally
+# (leave commented if you want to commit these)
+# outputs/report/*.png
+# outputs/report/*.md
+
+########################################
+# Model artifacts / arrays
+########################################
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.npz
+*.npy
+
+########################################
+# Logs / temp
+########################################
+*.log
+*.tmp

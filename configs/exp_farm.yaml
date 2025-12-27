@@ -1,0 +1,52 @@
+data:
+  parquet_path: data/raw/sdwpf_2001_2112_full.parquet
+  batch_size: 200000
+
+task:
+  level: farm
+  target_col: Patv
+
+preprocess:
+  # P_farm 计算方式：all=所有机组Patv求和；valid_only=只对“有效机组”求和
+  power_sum_mode: all
+  # 风场级时间点是否“可评估”：有效机组占比>=该阈值
+  min_valid_ratio: 0.9
+
+split:
+  train_ratio: 0.7
+  val_ratio: 0.2
+  test_ratio: 0.1
+
+time:
+  freq_minutes: 10
+  horizon_H: 6
+  lookback_L: 36
+
+dataset:
+  add_time_features: true
+  fillna: ffill          # ffill | none
+  strict_contiguous: true
+  target_scale: p995      # p995 | none
+
+arima:
+  order: [2, 0, 2]      # (p,d,q) 先给个默认
+  trend: "n"            # "n" or "c"
+  max_samples: 2000     # 先在test上抽样跑通；后续改成 -1 跑全量
+
+gru:
+  hidden_size: 128
+  num_layers: 1
+  dropout: 0.1
+  lr: 0.001
+  batch_size: 256
+  max_epochs: 20
+  patience: 3
+  weight_decay: 0.0
+  grad_clip: 1.0
+  use_scaled_target: true   # 用 y_scaled 训练更稳
+
+
+output:
+  dir: outputs/processed
+  dataset_dir: outputs/datasets
+  run_dir: outputs/runs
